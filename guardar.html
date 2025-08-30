@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Respuestas Guardadas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f5;
+      padding: 30px;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 90%;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Opiniones Recibidas</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Desea más juegos</th>
+        <th>Juegos deseados</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody id="tablaOpiniones"></tbody>
+  </table>
+
+  <script>
+    const opiniones = JSON.parse(localStorage.getItem("opiniones") || "[]");
+    const tabla = document.getElementById("tablaOpiniones");
+
+    opiniones.forEach(op => {
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td>${op.mas_juegos}</td>
+        <td>${op.juegos_deseados}</td>
+        <td>${op.fecha}</td>
+      `;
+      tabla.appendChild(fila);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videojuegos Top</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --color-primary: #2e0142;
+      --color-secondary: #0fdfee;
+      --color-accent: #ff0;
+      --color-neon-purple: rgb(192, 11, 238);
+      --color-neon-blue: #00ffff;
+      --color-background: rgba(0, 0, 0, 0.8);
+      --color-text: rgb(230, 239, 241);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000;
+      background-image: radial-gradient(circle, #2a0042 0%, #000000 70%);
+      margin: 0;
+      min-height: 100vh;
+      color: var(--color-text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-top: 160px;
+      line-height: 1.6;
+    }
+
+    /* Header y Navegación */
+    header {
+      background: linear-gradient(135deg, rgba(180, 90, 255, 0.95), rgba(140, 60, 200, 0.95));
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      border-radius: 0 0 20px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 2px solid var(--color-neon-purple);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .logo-body {
+      text-align: left;
+    }
+
+    .logo-body img {
+      height: 90px;
+      width: auto;
+      border-radius: 10px;
+      border: 2px solid var(--color-neon-purple);
+      box-shadow: 0 0 10px var(--color-neon-purple);
+    }
+
+    .titulo-neon {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 5px var(--color-neon-purple), 
+                   0 0 10px rgb(190, 31, 211), 
+                   0 0 20px rgb(192, 51, 228), 
+                   0 0 40px rgb(212, 0, 255);
+      margin: 10px 0;
+      letter-spacing: 1px;
+    }
+
+    .menu-derecho {
+      position: relative;
+    }
+
+    .menu-derecho button {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      border: 1px solid var(--color-neon-purple);
+    }
+
+    .menu-derecho button:hover {
+      background-color: #3d0257;
+      box-shadow: 0 0 8px var(--color-neon-purple);
+    }
+
+    .menu-desplegable {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: #24023f;
+      min-width: 180px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.4);
+      z-index: 1;
+      border-radius: 5px;
+      border: 1px solid var(--color-neon-purple);
+      overflow: hidden;
+    }
+
+    .menu-desplegable a {
+      color: white;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      transition: background-color 0.3s;
+    }
+
+    .menu-desplegable a:hover {
+      background-color: var(--color-secondary);
+      color: #000;
+    }
+
+    /* Contenido principal */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+      scroll-margin-top: 160px;
+      background: var(--color-background);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      border: 1px solid #333;
+    }
+
+    .texto-neon-pequeno {
+      font-size: 1rem;
+      color: #ffffff;
+      text-shadow: 0 0 3px var(--color-neon-blue), 
+                   0 0 6px var(--color-neon-blue), 
+                   0 0 8px var(--color-neon-blue);
+      margin-bottom: 20px;
+    }
+
+    .descripcion-neon {
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: 0 0 5px var(--color-accent), 
+                   0 0 10px var(--color-accent), 
+                   0 0 20px var(--color-accent);
+    }
+
+    .contenedor-juegos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .juego {
+      background-color: rgba(20, 20, 20, 0.9);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #333;
+      overflow: hidden;
+    }
+
+    .juego:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(192, 11, 238, 0.3);
+      border-color: var(--color-neon-purple);
+    }
+
+    .juego img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #444;
+    }
+
+    .juego h3 {
+      color: var(--color-text);
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .juego p {
+      color: #ccc;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      min-height: 40px;
+    }
+
+    .juego a {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 4px;
+      background-color: rgba(0, 0, 0, 0.5);
+      transition: background-color 0.3s;
+      border: 1px solid var(--color-accent);
+    }
+
+    .juego a:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+      text-decoration: none;
+      box-shadow: 0 0 8px var(--color-accent);
+    }
+
+    /* Formularios */
+    .form-container {
+      background-color: rgba(20, 20, 20, 0.9);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(252, 251, 251, 0.1);
+      margin: 30px auto;
+      max-width: 500px;
+      border: 1px solid #333;
+    }
+
+    .form-container h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #faf8f8;
+      text-shadow: 0 0 5px var(--color-neon-blue);
+    }
+
+    .form-container label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #fcfbfb;
+    }
+
+    .form-container select,
+    .form-container textarea,
+    .form-container input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #444;
+      background-color: rgba(30, 30, 30, 0.9);
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .form-container button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Iconos sociales */
+    .social-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      font-size: 2.5rem;
+      color: white;
+      transition: transform 0.2s, color 0.3s;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      color: var(--color-neon-blue);
+    }
+
+    /* Buscador de Google */
+    .google-search {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+      gap: 8px;
+    }
+
+    .google-search input {
+      padding: 10px;
+      border: 1px solid #444;
+      border-radius: 4px;
+      font-size: 1rem;
+      min-width: 250px;
+      background-color: rgba(30, 30, 30, 0.9);
+      color: white;
+    }
+
+    .google-search button {
+      padding: 10px 15px;
+      background-color: #42f45a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Botones de navegación */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 18px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      display: none;
+      transition: all 0.3s;
+    }
+
+    .back-to-top:hover {
+      background-color: #0056b3;
+      transform: scale(1.1);
+    }
+
+    .back-to-inicio {
+      display: block;
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .back-to-inicio a {
+      padding: 12px 25px;
+      background-color: #007BFF;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .back-to-inicio a:hover {
+      background-color: #0056b3;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-top: 1px solid #333;
+    }
+
+    /* Notificación */
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 1000;
+      max-width: 300px;
+    }
+
+    /* Texto dinámico */
+    .dynamic-text {
+      min-height: 1.5em;
+      margin: 10px 0;
+      font-style: italic;
+      color: #ccc;
+    }
+
+    /* Efectos de neon para secciones */
+    .neon-border {
+      box-shadow: 0 0 5px var(--color-neon-purple), 
+                  0 0 10px var(--color-neon-purple);
+      border: 1px solid var(--color-neon-purple);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 180px;
+      }
+      
+      .header-content {
+        flex-direction: column;
+      }
+      
+      .titulo-neon {
+        font-size: 1.5rem;
+        text-align: center;
+      }
+      
+      .contenedor-juegos {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+      }
+      
+      section {
+        scroll-margin-top: 180px;
+      }
+      
+      .social-icons a {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .titulo-neon {
+        font-size: 1.3rem;
+      }
+      
+      .contenedor-juegos {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .form-container {
+        padding: 15px;
+      }
+      
+      .google-search {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header>
+    <div class="header-content">
+      <div class="logo-body">
+        <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Imagen de WhatsApp 2025-05-22 a las 18.56.58_7d4780e1.jpg" alt="Logo Videojuegos Top">
+      </div>
+      
+      <h1 class="titulo-neon">Videojuegos Top</h1>
+      
+      <div class="menu-derecho">
+        <button onclick="toggleMenu()">Categorías <i class="fas fa-caret-down"></i></button>
+        <div id="dropdown" class="menu-desplegable">
+          <a href="#accion"><i class="fas fa-fist-raised"></i> Juegos de Acción</a>
+          <a href="#autos"><i class="fas fa-car"></i> Juegos de Autos</a>
+          <a href="#cocina"><i class="fas fa-utensils"></i> Juegos de Cocina</a>
+          <a href="#belleza"><i class="fas fa-palette"></i> Juegos de Belleza</a>
+          <a href="#gratis"><i class="fas fa-gift"></i> Juegos Gratis</a>
+          <a href="#paga"><i class="fas fa-tag"></i> Juegos de Paga</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Texto dinámico de bienvenida -->
+    <div id="welcome-message" class="dynamic-text" style="text-align: center; margin: 20px 0; font-size: 1.2em;"></div>
+
+    <!-- Sección de Acción -->
+    <section id="accion" class="neon-border">
+      <h2 class="titulo-neon">Juegos de Acción</h2>
+      <p class="texto-neon-pequeno">Disfruta de la adrenalina con juegos de acción</p>
+      <p class="texto-neon-pequeno">Apto Para mayores de 8 años</p>
+      <p class="dynamic-text" id="accion-dynamic"></p>
+      
+      <div class="contenedor-juegos">
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Zombotron Reboot_ android and for IOS, PC_ Gameplay Walkthrough_.jpg" alt="Zombotron Reboot">
+          <h3>Zombotron Reboot</h3>
+          <p>Un emocionante juego de disparos con zombies</p>
+          <a href="https://antkarlov.itch.io/zombotron-reboot" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Captura de pantalla 2025-05-22 232940.png" alt="Gravity Storm">
+          <h3>Gravity Storm</h3>
+          <p>Controla la gravedad en este desafío espacial</p>
+          <a href="https://jampley-dev.itch.io/gravity-storm" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\1.3.0.png"alt="Gravity Storm">
+          <h3>Karate Figther</h3>
+          <p>Combate contra tu enemigo</p>
+          <a href="https://poki.com/es/g/karate-fighter" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\001.png" alt="Narrow One">
+          <h3>Narrow One</h3>
+          <p>Supervive en pasillos estrechos llenos de peligros</p>
+          <a href="https://pelicanparty.itch.io/narrow-one" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\002.png" alt="Monster Battlegrounds">
+          <h3>Monster Battlegrounds</h3>
+          <p>Batallas épicas entre monstruos gigantes</p>
+          <a href="https://weentermakesgames.itch.io/monster-battlegrounds" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\003.png" alt="Vampire Survivors">
+          <h3>Vampire Survivors</h3>
+          <p>Supervive a hordas de criaturas de la noche</p>
+          <a href="https://poncle.itch.io/vampire-survivors" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\004.png" alt="Dark Knight">
+          <h3>Dark Knight</h3>
+          <p>Conviértete en el caballero de la justicia</p>
+          <a href="https://mananuk.itch.io/dark-knight" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\005.png" alt="Black Castle">
+          <h3>Black Castle</h3>
+          <p>Explora un castillo lleno de misterios y peligros</p>
+          <a href="https://user0x7f.itch.io/black-castle" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\0.1.20.png" alt="The Pinkman Files">
+          <h3>Stunt Bike Extreme</h3>
+          <p>Resuelve misterios en este intrigante juego</p>
+          <a href=https://poki.com/es/g/stunt-bike-extreme target="_blank">Jugar Ahora</a>
+        </div>
+
+   <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\006.png" alt="The Pinkman Files">
+          <h3>The Pinkman Files</h3>
+          <p>Resuelve misterios en este intrigante juego</p>
+          <a href="https://pascy-wascy.itch.io/the-pinkman-files" target="_blank">Jugar Ahora</a>
+        </div>
+    </section>
+
+    
+
+    <!-- Sección de Cocina -->
+    <section id="cocina" class="neon-border">
+      <h2 class="titulo-neon">Juegos de Cocina</h2>
+      <p class="texto-neon-pequeno">Aprende recetas y diviértete preparando platillos deliciosos.</p>
+      <p class="texto-neon-pequeno">Apto para todo tipo de publico.</p>
+      <p class="dynamic-text" id="cocina-dynamic"></p>
+      
+      <div class="contenedor-juegos">
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\007.png" alt="Deep Fry">
+          <h3>Deep Fry</h3>
+          <p>Conviértete en el maestro de la freidora</p>
+          <a href="https://thiori.itch.io/deep-fry" target="_blank">Jugar Ahora</a>
+        </div>
+        
+       
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\008.png" alt="Little Chef">
+          <h3>Little Chef</h3>
+          <p>Gestiona tu propio restaurante</p>
+          <a href="https://truebiger.itch.io/little-chef" target="_blank">Jugar Ahora</a>
+        </div>
+        
+         <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Burgerrr.png"alt="Little Chef">
+          <h3>Super Burger</h3>
+          <p>Gestiona tu propio restaurante</p>
+          <a href="https://poki.com/en/g/yummy-super-burger" target="_blank">Jugar Ahora</a>
+        </div>
+
+<div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\cookin corea.png"alt="Little Chef">
+          <h3>Cooking Korean Lesson</h3>
+          <p>Crea tu propio restaurante Coreano</p>
+          <a href="https://poki.com/es/g/cooking-korean-lesson" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\009.png" alt="Irori">
+          <h3>Irori</h3>
+          <p>Cocina tradicional japonesa</p>
+          <a href="https://pomepomelo.itch.io/irori" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\010.png" alt="Feed Axel">
+          <h3>Feed Axel</h3>
+          <p>Alimenta a este personaje hambriento</p>
+          <a href="https://satsumagmo.itch.io/feed-axel" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\011.png" alt="Spaghetti Quest">
+          <h3>Spaghetti Quest</h3>
+          <p>Aventura épica para conseguir los mejores ingredientes</p>
+          <a href="https://pedrofuentes.itch.io/spaghetti-quest" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src ="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\012.png"= alt="Dice It Up">
+          <h3>Dice It Up</h3>
+          <p>Cocina con un giro de dados</p>
+          <a href="https://ddrkirbyisq.itch.io/dice-it-up" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\tacooo ymuu.png" alt="Deep Fry">
+          <h3>yummy taco</h3>
+          <p>Conviértete en el maestro de la freidora</p>
+          <a href= "https://poki.com/en/g/yummy-taco" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\013.png" alt="A Taste of the Past">
+          <h3>A Taste of the Past</h3>
+          <p>Recetas históricas que reviven sabores olvidados</p>
+          <a href="https://sonderingemily.itch.io/a-taste-of-the-past-jam" target="_blank">Jugar Ahora</a>
+        </div>
+      </div>
+
+      
+    </section>
+
+    <!-- Sección de Autos -->
+    <section id="autos" class="neon-border">
+      <h2 class="titulo-neon">Juegos de Autos</h2>
+      <p class="texto-neon-pequeno">Corre a toda velocidad con los mejores simuladores y carreras callejeras.</p>
+      <p class="texto-neon-pequeno">Apto para mayores de 5 años.</p>
+      <p class="dynamic-text" id="autos-dynamic"></p>
+      
+      <div class="contenedor-juegos">
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Parking fury 3d night thief.jpg" alt="Parking Fury">
+          <h3>Parking Fury 3D</h3>
+          <p>Demuestra tus habilidades de estacionamiento</p>
+          <a href="https://poki.com/es/g/parking-fury-3d-night-thief" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\014.png" alt="Polytrack">
+          <h3>Polytrack</h3>
+          <p>Carreras con estilo poligonal único</p>
+          <a href="https://kodub.itch.io/polytrack" target="_blank">Jugar Ahora</a>
+        </div>
+        
+ <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\rancing.png" alt="Polytrack">
+          <h3>Polytrack</h3>
+          <p>Carreras con estilo único</p>
+          <a href="https://poki.com/es/g/parking-fury-3d-night-thief" target="_blank">Jugar Ahora</a>
+        </div>
+
+        
+  <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\cariitooo.png" alt="Polytrack">
+          <h3>Super Star Car</h3>
+          <p>Carreras con estilo único</p>
+          <a href="https://poki.com/es/g/super-star-car" target="_blank">Jugar Ahora</a>
+        </div> 
+      
+         <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\el hombre.png" alt="Polytrack">
+          <h3>Hill Climb Racing Lite</h3>
+          <p>trata de no chocar</p>
+          <a href="https://poki.com/es/g/hill-climb-racing-lite" target="_blank">Jugar Ahora</a>
+        </div> 
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\015.png" alt="Outrun Clone">
+          <h3>Outrun Clone</h3>
+          <p>Revive la clásica experiencia de carreras arcade</p>
+          <a href="https://sk1ds.itch.io/outrun-clone" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\016.png" alt="Pako Highway">
+          <h3>Pako Highway</h3>
+          <p>Escapa de la policía en esta emocionante persecución</p>
+          <a href="https://treemengames.itch.io/pako-highway-early-demo" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\017.png" alt="Drift Hunters">
+          <h3>Drift Hunters</h3>
+          <p>El mejor juego de derrape para verdaderos fans</p>
+          <a href="https://ilyakaminetsky.itch.io/drift-hunters" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\018.png" alt="Late for Love">
+          <h3>Late for Love</h3>
+          <p>Corre contra el tiempo para alcanzar el amor</p>
+          <a href="https://gaze-team.itch.io/late-for-love" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\019.png" alt="G-Zero World GP">
+          <h3>G-Zero World GP</h3>
+          <p>Carreras futuristas con vehículos de alta tecnología</p>
+          <a href="https://user0x7f.itch.io/g-zero-world-gp" target="_blank">Jugar Ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Belleza -->
+    <section id="belleza" class="neon-border">
+      <h2 class="titulo-neon">Juegos de Belleza</h2>
+      <p class="texto-neon-pequeno">Maquillaje, peinados y moda te esperan en esta categoría.</p>
+      <p class="texto-neon-pequeno">Apto para mayores de 3 años</p>
+      <p class="dynamic-text" id="belleza-dynamic"></p>
+      
+      <div class="contenedor-juegos">
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\020.png" alt="Fast Fashion">
+          <h3>Fast Fashion</h3>
+          <p>Conviértete en una estrella de la moda</p>
+          <a href="https://smaugler.itch.io/fast-fashion" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\021.png"alt="Noice Dress Up Game">
+          <h3>Noice Dress Up Game</h3>
+          <p>Crea looks increíbles para ocasiones especiales</p>
+          <a href="https://futurestatemachine.itch.io/noice-dress-up-game" target="_blank">Jugar Ahora</a>
+        </div>
+        
+<div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\belleza 2.png"alt="Noice Dress Up Game">
+          <h3>Nails DIY: Manicure Master</h3>
+          <p>Crea uñas para ocasiones especiales</p>
+          <a href="https://poki.com/es/g/nails-diy-manicure-master" target="_blank">Jugar Ahora</a>
+        </div>
+
+<div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\belleza 1.png"alt="Noice Dress Up Game">
+          <h3>Beauty Salon</h3>
+          <p>diseña peinados para ocasiones especiales</p>
+          <a href="https://poki.com/es/g/beauty-salon" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\belleza 3.png"alt="Noice Dress Up Game">
+          <h3>Festival Vibes Makeup</h3>
+          <p>Crea tu propio looks </p>
+          <a href="https://poki.com/es/g/festival-vibes-makeup" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\022.png" alt="Arcadekitten's Dream Boutique">
+          <h3>Dream Boutique</h3>
+          <p>Gestiona tu propia boutique de moda</p>
+          <a href="https://arcadekitten.itch.io/arcadekittens-dream-boutique" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\023.png" alt="Princess of Hearts">
+          <h3>Princess of Hearts</h3>
+          <p>Conviértete en la princesa más fashion del reino</p>
+          <a href="https://kirajane.itch.io/princess-of-hearts" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\024.png" alt="Chic Boutique">
+          <h3>Chic Boutique</h3>
+          <p>Viste a tus clientas con las últimas tendencias</p>
+          <a href="https://knotxenos.itch.io/chic-boutique" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\025.png" alt="Eternal Flame II">
+          <h3>Eternal Flame II</h3>
+          <p>Un juego de belleza con toques mágicos</p>
+          <a href="https://bigbeefysharkbaby.itch.io/eternal-flame-ii" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\026.png" alt="Britney Dress Up Adventure">
+          <h3>Britney Dress Up Adventure</h3>
+          <p>Viste a Britney para sus mejores conciertos</p>
+          <a href="https://juanavlntina.itch.io/britney-dress-up-adventure" target="_blank">Jugar Ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Juegos Gratis -->
+    <section id="gratis" class="neon-border">
+      <h2 class="titulo-neon">Juegos Gratis</h2>
+      <p class="texto-neon-pequeno">¡Disfruta sin pagar! Juegos disponibles para todos.</p>
+      <p class="texto-neon-pequeno">Apto Para Mayores de  10 años</p>
+      <p class="dynamic-text" id="gratis-dynamic"></p>
+      
+      <div class="contenedor-juegos">
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\027.png" alt="Wildfire">
+          <h3>Wildfire</h3>
+          <p>Controla el fuego en este intrigante juego de estrategia</p>
+          <a href="https://salvadorpalma.itch.io/wildfire" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\029.png" alt="Boba Simulator">
+          <h3>Boba Simulator</h3>
+          <p>Prepara las mejores bebidas de bubble tea</p>
+          <a href="https://jetamp.itch.io/boba-simulator" target="_blank">Jugar Ahora</a>
+        </div>
+        
+ <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\gratis 1.png"alt="Boba Simulator">
+          <h3>Temple Run 2: Frozen Shadows</h3>
+          <p>ulle del monstruo</p>
+          <a href="https://poki.com/es/g/temple-run-2-frozen-shadows" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\030.png" alt="Gourdlets">
+          <h3>Gourdlets</h3>
+          <p>Un relajante juego de construcción de pueblos</p>
+          <a href="https://aunty-games.itch.io/gourdlets" target="_blank">Jugar Ahora</a>
+        </div>
+        
+<div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\gratis 2.png"alt="Gourdlets">
+          <h3>Subway Surfers</h3>
+          <p>Escapa del Policia</p>
+          <a href="https://poki.com/es/g/subway-surfers" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\grayis 3.png"alt="Devil Express">
+          <h3>School Bus Demolition Derby</h3>
+          <p>Carreras emocionantes de buses</p>
+          <a href="https://poki.com/es/g/school-bus-demolition-derby" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\031.png" alt="Devil Express">
+          <h3>Devil Express</h3>
+          <p>Entrega paquetes en el infierno con este tren diabólico</p>
+          <a href="https://bad-pet.itch.io/devil-express" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\032.png" alt="Deep Fry">
+          <h3>Deep Fry</h3>
+          <p>Conviértete en el maestro de la freidora</p>
+          <a href="https://thiori.itch.io/deep-fry" target="_blank">Jugar Ahora</a>
+        </div>
+        
+<div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\gratys 4.png"alt="Diapers Please">
+          <h3>My Perfect Hotel</h3>
+          <p>Un divertido juego de como adminitrar hoteles</p>
+          <a href="https://poki.com/es/g/my-perfect-hote" target="_blank">Jugar Ahora</a>
+        </div>
+
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\033.png" alt="Diapers Please">
+          <h3>Diapers Please</h3>
+          <p>Un divertido juego sobre cambiar pañales</p>
+          <a href="https://voltekplay.itch.io/diapers-please" target="_blank">Jugar Ahora</a>
+        </div>
+
+    </section>
+
+    <!-- Sección de Juegos de Paga -->
+    <section id="paga" class="neon-border">
+      <h2 class="titulo-neon">Juegos de Paga</h2>
+      <p class="texto-neon-pequeno">Accede a juegos premium con funciones exclusivas.</p>
+       <p class="texto-neon-pequeno">No apto para menores de 18 años.</p>
+      <p class="dynamic-text" id="paga-dynamic"></p>
+      
+      <div class="contenedor-juegos">
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Call of Duty Mobile APK OBB File Download New Version - XDAROM (1).jpg" alt="Call of Duty Mobile">
+          <h3>Call of Duty Mobile</h3>
+          <p>Experimenta la acción de Call of Duty en tu móvil</p>
+          <a href="https://www.callofduty.com/es/mobile" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Minecraft Game Online.jpg" alt="Minecraft">
+          <h3>Minecraft</h3>
+          <p>El famoso juego de construcción y aventuras</p>
+          <a href="https://www.minecraft.net/es-es" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\00000047824.jpg" alt="Fortnite">
+          <h3>Fortnite</h3>
+          <p>Battle Royale con construcción y mucho estilo</p>
+          <a href="https://www.fortnite.com/?lang=es-ES" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\455515555665655155165.jpg" alt="GTA V">
+          <h3>GTA V</h3>
+          <p>Vive el mundo abierto definitivo en Los Santos</p>
+          <a href="https://www.rockstargames.com/es/gta-v" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Elden Ring fan Poster, Brandon Pérez.jpg" alt="Elden Ring">
+          <h3>Elden Ring</h3>
+          <p>Un épico RPG de mundo abierto desde los creadores de Dark Souls</p>
+          <a href="https://es.bandainamcoent.eu/elden-ring/elden-ring" target="_blank">Jugar Ahora</a>
+        </div>
+        
+ <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\among.png"alt="Cyberpunk 2077">
+          <h3>Among-us</h3>
+          <p>Sumérgete en los juegos de Rol</p>
+          <a href="https://store.epicgames.com/es-ES/p/among-us" target="_blank">Jugar Ahora</a>
+        </div>
+        
+ <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\robocop.png"alt="Cyberpunk 2077">
+          <h3>Robocop</h3>
+          <p>Juego de accion y de rol</p>
+          <a href="https://www.xbox.com/es-co/games/store/robocop-rogue-city/9pkf2ldfpxtn" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        
+ <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\2k.png"alt="Cyberpunk 2077">
+          <h3>NBA 2K25 Edición Estándar</h3>
+          <p>Juego de accion y de rol</p>
+          <a href="https://www.xbox.com/es-CO/games/store/nba-2k25-edicion-estandar/9PL2XQ4GF10R/0010" target="_blank">Jugar Ahora</a>
+        </div>
+        
+
+
+        <div class="juego">
+          <img src= "C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\Cyberpunk Glitch Logo After Effects Template.jpg"alt="Cyberpunk 2077">
+          <h3>Cyberpunk 2077</h3>
+          <p>Sumérgete en el futuro distópico de Night City</p>
+          <a href="https://www.cyberpunk.net/us/es/" target="_blank">Jugar Ahora</a>
+        </div>
+        
+        <div class="juego">
+          <img src="C:\Users\Radioshack\Desktop\Diseño Web II parcial\pagina web\565555.jpg" alt="Marvel's Spider-Man 2">
+          <h3>Marvel's Spider-Man 2</h3>
+          <p>Balanceate por Nueva York como el hombre araña</p>
+          <a href="https://www.marvel.com/games/marvels-spider-man-2" target="_blank">Jugar Ahora</a>
+        </div>
+      </div>
+    </section>
+
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sección de Video Neon</title>
+    <style>
+        /* Estilos específicos para la sección de video */
+        .video-neon-section {
+            padding: 30px 20px;
+            margin: 40px 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(15, 11, 29, 0.7);
+            border-top: 1px solid #332a4d;
+            border-bottom: 1px solid #332a4d;
+        }
+        
+        .video-neon-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #bb86fc, 0 0 20px #bb86fc;
+            color: #ffffff;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .video-neon-container {
+            position: relative;
+            width: 85%;
+            max-width: 900px;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1a1629 0%, #252038 100%);
+            box-shadow: 
+                0 0 10px rgba(187, 134, 252, 0.6),
+                0 0 20px rgba(187, 134, 252, 0.4),
+                0 0 40px rgba(187, 134, 252, 0.2),
+                inset 0 0 15px rgba(187, 134, 252, 0.2);
+            animation: neon-pulse 2s ease-in-out infinite alternate;
+        }
+        
+        .video-neon-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* Relación de aspecto 16:9 */
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+        
+        .video-neon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .video-neon-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #2c2349 0%, #3d3161 100%);
+            color: #c8b0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+        
+        .video-neon-placeholder:hover {
+            background: linear-gradient(45deg, #382b5e 0%, #4c3c7c 100%);
+        }
+        
+        .video-neon-placeholder i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #bb86fc;
+            text-shadow: 0 0 15px rgba(187, 134, 252, 0.7);
+        }
+        
+        .video-neon-placeholder p {
+            font-size: 18px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        
+        .video-neon-input {
+            display: none;
+        }
+        
+        @keyframes neon-pulse {
+            from {
+                box-shadow: 
+                    0 0 10px rgba(187, 134, 252, 0.6),
+                    0 0 20px rgba(187, 134, 252, 0.4),
+                    0 0 40px rgba(187, 134, 252, 0.2),
+                    inset 0 0 15px rgba(187, 134, 252, 0.2);
+            }
+            to {
+                box-shadow: 
+                    0 0 15px rgba(187, 134, 252, 0.7),
+                    0 0 30px rgba(187, 134, 252, 0.5),
+                    0 0 60px rgba(187, 134, 252, 0.3),
+                    inset 0 0 20px rgba(187, 134, 252, 0.3);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .video-neon-title {
+                font-size: 1.8rem;
+            }
+            
+            .video-neon-container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Esta es la sección que puedes copiar y pegar en tu página -->
+    <section class="video-neon-section">
+        <h2 class="video-neon-title">Gameplay en Acción</h2>
+        
+        <div class="video-neon-container">
+            <div class="video-neon-wrapper">
+                <video class="video-neon" id="gamerVideoNeon" controls>
+                    <!-- El video se cargará dinámicamente -->
+                </video>
+                <div class="video-neon-placeholder" id="videoNeonPlaceholder">
+                    <i>🎮</i>
+                    <p>Haz clic para seleccionar un video de tu dispositivo</p>
+                </div>
+            </div>
+        </div>
+        
+        <input type="file" id="videoNeonInput" accept="video/*" class="video-neon-input">
+    </section>
+
+    <script>
+        // Script independiente para la funcionalidad del video
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoInput = document.getElementById('videoNeonInput');
+            const videoPlaceholder = document.getElementById('videoNeonPlaceholder');
+            const gamerVideo = document.getElementById('gamerVideoNeon');
+            
+            if (videoPlaceholder && videoInput && gamerVideo) {
+                videoPlaceholder.addEventListener('click', function() {
+                    videoInput.click();
+                });
+                
+                videoInput.addEventListener('change', function(e) {
+                    if (e.target.files && e.target.files[0]) {
+                        const file = e.target.files[0];
+                        const videoURL = URL.createObjectURL(file);
+                        
+                        gamerVideo.src = videoURL;
+                        videoPlaceholder.style.display = 'none';
+                        
+                        gamerVideo.onloadeddata = function() {
+                            gamerVideo.play().catch(function(error) {
+                                console.log('La reproducción automática fue prevenida:', error);
+                            });
+                        };
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Formulario de opinión -->
+    <div class="form-container">
+      <h3>Tu opinión importa</h3>
+      <form onsubmit="guardarOpinion(event)">
+        <label for="mas_juegos">¿Deseas más juegos?</label>
+        <select id="mas_juegos" required>
+          <option value="">Selecciona</option>
+          <option value="sí">Sí</option>
+          <option value="no">No</option>
+          <option value="tal vez">Tal vez</option>
+        </select>
+
+        <label for="juegos_deseados">¿Qué juegos te gustaría ver?</label>
+        <textarea id="juegos_deseados" rows="4" required></textarea>
+
+        <button type="submit">Enviar Opinión</button>
+      </form>
+    </div>
+
+    <script>
+  function guardarOpinion(event) {
+    event.preventDefault();
+
+    const juegos = document.getElementById("mas_juegos").value;
+    const lista = document.getElementById("juegos_deseados").value;
+
+    const opinion = {
+      mas_juegos: juegos,
+      juegos_deseados: lista,
+      fecha: new Date().toLocaleString()
+    };
+
+    let opiniones = JSON.parse(localStorage.getItem("opiniones") || "[]");
+    opiniones.push(opinion);
+    localStorage.setItem("opiniones", JSON.stringify(opiniones));
+
+    alert("¡Gracias por tu opinión!");
+    window.open("guardar.html", "_blank");
+  }
+</script>
+
+    <!-- Encuesta de WhatsApp -->
+    <div class="form-container">
+      <h3>Encuesta de Videojuegos</h3>
+      <form id="formEncuesta">
+        <label><strong>¿Qué género prefieres?</strong></label>
+        <div style="margin: 10px 0;">
+          <label><input type="radio" name="genero" value="Acción"> Acción</label><br>
+          <label><input type="radio" name="genero" value="Aventura"> Aventura</label><br>
+          <label><input type="radio" name="genero" value="RPG"> RPG</label><br>
+          <label><input type="radio" name="genero" value="Deportes"> Deportes</label><br>
+          <label><input type="radio" name="genero" value="Estrategia"> Estrategia</label>
+        </div>
+
+        <label for="frecuencia"><strong>¿Con qué frecuencia juegas?</strong></label>
+        <select id="frecuencia" style="width: 100%; padding: 10px; margin: 8px 0 15px;">
+          <option value="Diariamente">Diariamente</option>
+          <option value="Varias veces por semana">Varias veces por semana</option>
+          <option value="Ocasionalmente">Ocasionalmente</option>
+        </select>
+
+        <button type="button" onclick="enviarWhatsApp()">
+          Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+
+    <!-- Iconos sociales -->
+    <div class="social-section">
+      <h2 class="texto-neon-pequeno">Síguenos o contáctanos:</h2>
+      <div class="social-icons">
+        <a href="https://www.tiktok.com/@lidia_chirinos.0830?_t=ZM-8wjeZIOP7Vl&_r=1" target="_blank" aria-label="TikTok">
+          <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.instagram.com/lidiarodriguez752?igsh=N2o2dGlwYmF5dmF0" target="_blank" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/50495595771" target="_blank" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Buscador de Google -->
+    <div class="google-search">
+      <form action="https://www.google.com/search" method="GET" target="_blank">
+        <input type="text" name="q" placeholder="Buscar en Google..." required>
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Botón para volver al inicio -->
+  <div class="back-to-inicio">
+    <a href="#">Ir al Inicio</a>
+  </div>
+
+  <!-- Botón para volver arriba -->
+  <button id="backToTopBtn" class="back-to-top" title="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Notificación -->
+  <div id="notification" class="notification"></div>
+
+  <footer>
+    <p class="texto-neon-pequeno">© 2025 - Lidia_Rodriguez💖</p>
+    <p class="dynamic-text" id="footer-dynamic"></p>
+  </footer>
+
+  <script>
+    // Datos para texto dinámico
+    const dynamicTexts = {
+      welcome: [
+        "¡Bienvenido a la mejor colección de videojuegos!",
+        "Descubre los juegos más divertidos de la web",
+        "Más de 100 juegos gratuitos te esperan",
+        "Actualizamos nuestro catálogo cada semana"
+      ],
+      accion: [
+        "¡La adrenalina está garantizada con estos juegos!",
+        "Acción sin límites con los mejores títulos",
+        "Perfecto para los amantes de la velocidad y los desafíos"
+      ],
+      cocina: [
+        "Conviértete en un chef virtual con estos juegos",
+        "Prepara platillos deliciosos desde tu navegador",
+        "Aprende recetas mientras te diviertes"
+      ],
+      autos: [
+        "Quema rueda con los mejores juegos de carreras",
+        "Velocidad, derrapes y competición sin límites",
+        "¿Tienes lo que se necesita para ser el mejor piloto?"
+      ],
+      belleza: [
+        "Libera tu creatividad con estos juegos de estilo",
+        "Crea looks increíbles que impresionarán a todos",
+        "Moda, maquillaje y diversión asegurada"
+      ],
+      gratis: [
+        "Diversión sin costo con estos increíbles juegos",
+        "¿Por qué pagar cuando puedes jugar gratis?",
+        "Calidad premium sin premium price"
+      ],
+      paga: [
+        "Experiencias premium para gamers exigentes",
+        "Lo mejor de lo mejor en el mundo gaming",
+        "Invierte en entretenimiento de alta calidad"
+      ],
+      footer: [
+        "Disfruta de una experiencia de juego increíble",
+        "Volveremos pronto con más juegos sorprendentes",
+        "¿Necesitas ayuda? Contáctanos a través de redes sociales"
+      ]
+    };
+
+    // Textos aleatorios para las visitas
+    const visitMessages = [
+      "Bienvenido a Videojuegos Top, ¡Gracias! Por visitar Nuestra Pagina ",
+      "Ya hay muchos jugadores disfrutando de nuestros juegos hoy",
+      "Te unes a muechos gamers que nos visitan hoy",
+      "Eres el jugador mas reciente en descubrir nuestra página hoy"
+    ];
+
+    // Función para mostrar textos dinámicos
+    function updateDynamicTexts() {
+      // Texto de bienvenida
+      document.getElementById('welcome-message').textContent = 
+        dynamicTexts.welcome[Math.floor(Math.random() * dynamicTexts.welcome.length)];
+      
+      // Texto para sección de acción
+      document.getElementById('accion-dynamic').textContent = 
+        dynamicTexts.accion[Math.floor(Math.random() * dynamicTexts.accion.length)];
+      
+      // Texto para sección de cocina
+      document.getElementById('cocina-dynamic').textContent = 
+        dynamicTexts.cocina[Math.floor(Math.random() * dynamicTexts.cocina.length)];
+      
+      // Texto para sección de autos
+      document.getElementById('autos-dynamic').textContent = 
+        dynamicTexts.autos[Math.floor(Math.random() * dynamicTexts.autos.length)];
+      
+      // Texto para sección de belleza
+      document.getElementById('belleza-dynamic').textContent = 
+        dynamicTexts.belleza[Math.floor(Math.random() * dynamicTexts.belleza.length)];
+      
+      // Texto para sección de gratis
+      document.getElementById('gratis-dynamic').textContent = 
+        dynamicTexts.gratis[Math.floor(Math.random() * dynamicTexts.gratis.length)];
+      
+      // Texto para sección de paga
+      document.getElementById('paga-dynamic').textContent = 
+        dynamicTexts.paga[Math.floor(Math.random() * dynamicTexts.paga.length)];
+      
+      // Texto para el footer
+      document.getElementById('footer-dynamic').textContent = 
+        dynamicTexts.footer[Math.floor(Math.random() * dynamicTexts.footer.length)];
+      
+      // Contador de visitas (simulado)
+      const visitCount = Math.floor(Math.random() * 100) + 50;
+      const visitMessage = visitMessages[Math.floor(Math.random() * visitMessages.length)];
+      
+      // Crear elemento de contador de visitas si no existe
+      if (!document.getElementById('visit-counter')) {
+        const counterElement = document.createElement('p');
+        counterElement.id = 'visit-counter';
+        counterElement.className = 'texto-neon-pequeno';
+        counterElement.style.textAlign = 'center';
+        counterElement.style.marginTop = '10px';
+        document.getElementById('welcome-message').after(counterElement);
+      }
+      
+      document.getElementById('visit-counter').textContent = visitMessage.replace('%d', visitCount);
+    }
+
+    // Función para el menú desplegable
+    function toggleMenu() {
+      var menu = document.getElementById("dropdown");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    // Cerrar menú al hacer clic fuera
+    window.onclick = function(event) {
+      if (!event.target.matches('.menu-derecho button') && 
+          !event.target.matches('.menu-derecho button *')) {
+        var menu = document.getElementById("dropdown");
+        if (menu && menu.style.display === "block") {
+          menu.style.display = "none";
+        }
+      }
+    };
+
+    // Botón para volver arriba
+    window.onscroll = function() {
+      var backToTopBtn = document.getElementById("backToTopBtn");
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        backToTopBtn.style.display = "block";
+      } else {
+        backToTopBtn.style.display = "none";
+      }
+    };
+
+    document.getElementById("backToTopBtn").onclick = function() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+
+    // Guardar opinión
+    document.getElementById('opinion-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const juegos = document.getElementById("mas_juegos").value;
+      const lista = document.getElementById("juegos_deseados").value;
+
+      const opinion = {
+        mas_juegos: juegos,
+        juegos_deseados: lista,
+        fecha: new Date().toLocaleString()
+      };
+
+      let opiniones = JSON.parse(localStorage.getItem("opiniones") || "[]");
+      opiniones.push(opinion);
+      localStorage.setItem("opiniones", JSON.stringify(opiniones));
+
+      showNotification("¡Gracias por tu opinión! La tendremos en cuenta.");
+      document.getElementById("mas_juegos").value = "";
+      document.getElementById("juegos_deseados").value = "";
+    });
+
+    // Mostrar notificación
+    function showNotification(message) {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.style.display = 'block';
+      
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+
+    // Enviar por WhatsApp
+    function enviarWhatsApp() {
+      var genero = document.querySelector('input[name="genero"]:checked');
+      var frecuencia = document.getElementById("frecuencia").value;
+
+      if (!genero) {
+        showNotification("Selecciona un género de videojuegos.");
+        return;
+      }
+
+      var mensaje = "Encuesta de Videojuegos:%0A- Género: " + genero.value + "%0A- Frecuencia: " + frecuencia;
+      var numero = "50495595771";
+      var url = "https://wa.me/" + numero + "?text=" + mensaje;
+
+      window.open(url, '_blank');
+    }
+
+    // Cambiar textos cada 30 segundos
+    setInterval(updateDynamicTexts, 30000);
+
+    // Inicializar la página
+    document.addEventListener('DOMContentLoaded', function() {
+      updateDynamicTexts();
+      
+      // Simular funcionalidad PHP con JavaScript
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('success')) {
+        showNotification("Tu mensaje se ha enviado correctamente.");
+      }
+    });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojuegos Top</title>
+    <style>
+        /* Estilos existentes de la página (conservados) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d1117;
+            color: #e6edf3;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #6a3093, #a044ff);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 3px solid #4a148c;
+        }
+        
+        h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            color: #b39ddb;
+            border-bottom: 2px solid #7e57c2;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        
+        .catalog-update {
+            text-align: center;
+            margin: 20px 0;
+            color: #b39ddb;
+            font-style: italic;
+        }
+        
+        .player-count {
+            text-align: center;
+            background: #1c2331;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #7e57c2;
+        }
+        
+        .game-category {
+            background: linear-gradient(to right, #1c2331, #2a3244);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #b39ddb;
+        }
+
+        /* Nuevos estilos para la sección de cookies - Tema Morado */
+        .cookie-consent {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: #4a148c;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(123, 31, 162, 0.6);
+            z-index: 1000;
+            border: 2px solid #7b1fa2;
+            display: none;
+        }
+        
+        .cookie-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cookie-text h3 {
+            margin-top: 0;
+            color: #e1bee7;
+            border-bottom: 1px solid #7b1fa2;
+            padding-bottom: 10px;
+        }
+        
+        .cookie-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accept {
+            background: linear-gradient(to right, #8e24aa, #aa00ff);
+            color: white;
+            box-shadow: 0 4px 10px rgba(142, 36, 170, 0.4);
+        }
+        
+        .btn-accept:hover {
+            background: linear-gradient(to right, #7b1fa2, #9915d0);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(142, 36, 170, 0.6);
+        }
+        
+        .btn-settings {
+            background: transparent;
+            border: 2px solid #e1bee7;
+            color: #e1bee7;
+        }
+        
+        .btn-settings:hover {
+            background: rgba(225, 190, 231, 0.1);
+        }
+        
+        /* Modal de bienvenida */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(33, 33, 33, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .welcome-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .welcome-content {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid #aa00ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-content h2 {
+            color: #ffffff;
+            border-bottom: none;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+        
+        .welcome-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-btn {
+            background: linear-gradient(to right, #4a148c, #7b1fa2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .welcome-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f06292;
+            border-radius: 50%;
+            animation: explode 1s forwards;
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cookie-consent {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+                bottom: 10px;
+            }
+            
+            .welcome-content {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenido existente de la página (no modificado) -->
+    
+
+    <div class="container">
+        <p class="catalog-update">Actualizamos nuestro catálogo cada semana</p>
+        
+        <div class="player-count">
+            <p>Ya hay muchos jugadores disfrutando de nuestros juegos hoy</p>
+        </div>
+        
+        <div class="game-category">
+            <h2>Juegos de Acción</h2>
+            <p>Disfruta de la adrenalina con juegos de acción</p>
+            <p>Acción sin límites con los mejores títulos</p>
+        </div>
+    </div>
+    
+    <!-- Nuevo elemento: Notificación de cookies -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3>🍪 Cookies Gaming</h3>
+                <p>Usamos cookies para mejorar tu experiencia, analizar tráfico y personalizar contenido. Al aceptar, podrás disfrutar de todos los beneficios como un verdadero gamer.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="btn btn-accept" id="acceptCookies">Aceptar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de bienvenida -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-content">
+            <h2>¡Bienvenido a Videojuegos Top! 🎮</h2>
+            <p>¡Gracias por aceptar nuestras cookies! Ahora puedes disfrutar de la experiencia completa de gaming.</p>
+            <button class="welcome-btn" id="closeWelcome">¡A Jugar!</button>
+        </div>
+    </div>
+
+    <script>
+        // Comprobar si ya se ha aceptado las cookies
+        document.addEventListener('DOMContentLoaded', function() {
+            const cookieConsent = document.getElementById('cookieConsent');
+            const welcomeModal = document.getElementById('welcomeModal');
+            const acceptCookiesBtn = document.getElementById('acceptCookies');
+            const closeWelcomeBtn = document.getElementById('closeWelcome');
+            
+            // MOSTRAR SIEMPRE EL BANNER - Eliminamos la verificación de localStorage
+            // Mostrar el banner después de un breve retraso
+            setTimeout(() => {
+                cookieConsent.style.display = 'block';
+            }, 2000);
+            
+            // Aceptar todas las cookies
+            acceptCookiesBtn.addEventListener('click', function() {
+                // No guardamos en localStorage para que siempre aparezca
+                cookieConsent.style.display = 'none';
+                
+                // Mostrar mensaje de bienvenida con confeti
+                showWelcomeMessage();
+                
+                // Enviar mensaje a WhatsApp (reemplaza 1234567890 con tu número)
+                sendWhatsAppMessage();
+                
+                console.log('Cookies aceptadas: todas');
+            });
+            
+            // Cerrar el modal de bienvenida
+            closeWelcomeBtn.addEventListener('click', function() {
+                welcomeModal.classList.remove('active');
+            });
+            
+            // Función para mostrar el mensaje de bienvenida con efecto de confeti
+            function showWelcomeMessage() {
+                welcomeModal.classList.add('active');
+                createConfetti();
+            }
+            
+            // Función para crear efecto de confeti
+            function createConfetti() {
+                const welcomeContent = document.querySelector('.welcome-content');
+                const colors = ['#f06292', '#ba68c8', '#7986cb', '#4fc3f7', '#4dd0e1', '#81c784', '#fff176', '#ffb74d'];
+                
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.setProperty('--tx', (Math.random() * 200 - 100) + 'px');
+                    confetti.style.setProperty('--ty', (Math.random() * 200 - 100) + 'px');
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    welcomeContent.appendChild(confetti);
+                    
+                    // Eliminar el confeti después de la animación
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 1000);
+                }
+            }
+            
+            // Función para enviar mensaje a WhatsApp
+            function sendWhatsAppMessage() {
+                // Reemplaza con tu número de WhatsApp (en formato internacional sin +)
+                const phoneNumber = '50495595771';
+                
+                // Mensaje que se enviará
+                const message = '¡Un usuario ha aceptado las cookies en Videojuegos Top!';
+                
+                // Crear el enlace de WhatsApp
+                const whatsappUrl = `https://wa.me/${50495595771}?text=${encodeURIComponent(message)}`;
+                
+                // Abrir en una nueva pestaña (esto podría ser bloqueado por el navegador)
+                // Como alternativa, podrías usar una API de WhatsApp Business
+                window.open(whatsappUrl, '_blank');
+                
+                console.log('Mensaje de WhatsApp preparado para:', 50495595771);
+            }
+        });
+    </script>
+</body>
+</html>
